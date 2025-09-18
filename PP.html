@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homework Note Creator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #0f0f0f, #1a1a1a, #262626);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 400px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #f8f8f8;
+      letter-spacing: 1px;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .input-area input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .input-area button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ffbb33;
+      color: #000;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .input-area button:hover {
+      background: #ffaa00;
+    }
+
+    .note {
+      background: rgba(255, 255, 255, 0.1);
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .note-text {
+      flex: 1;
+      margin-left: 40px;
+    }
+
+    .pencil {
+      position: absolute;
+      left: 10px;
+      font-size: 22px;
+    }
+
+    .note.done .pencil::after {
+      content: "✔️";
+      position: absolute;
+      left: 5px;
+      top: -8px;
+      font-size: 14px;
+    }
+
+    .actions button {
+      border: none;
+      margin-left: 5px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .actions .done-btn {
+      background: #33cc33;
+      color: #fff;
+    }
+
+    .actions .delete-btn {
+      background: #ff4444;
+      color: #fff;
+    }
+
+    .erase {
+      animation: erase 1s forwards;
+    }
+
+    @keyframes erase {
+      0% {opacity: 1; transform: scale(1);}
+      50% {opacity: 0.5; transform: scale(0.9);}
+      100% {opacity: 0; transform: scale(0);}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📝 Homework Note Creator</h2>
+    <div class="input-area">
+      <input type="text" id="noteInput" placeholder="Enter your homework...">
+      <button onclick="addNote()">Add</button>
+    </div>
+    <div id="noteList"></div>
+  </div>
+
+  <script>
+    function addNote() {
+      let input = document.getElementById("noteInput");
+      let noteText = input.value.trim();
+      if (noteText === "") return;
+      
+      let note = document.createElement("div");
+      note.classList.add("note");
+
+      note.innerHTML = `
+        <span class="pencil">✏️</span>
+        <span class="note-text">${noteText}</span>
+        <div class="actions">
+          <button class="done-btn" onclick="markDone(this)">Done</button>
+          <button class="delete-btn" onclick="deleteNote(this)">Delete</button>
+        </div>
+      `;
+
+      document.getElementById("noteList").appendChild(note);
+      input.value = "";
+    }
+
+    function markDone(btn) {
+      let note = btn.closest(".note");
+      note.classList.toggle("done");
+    }
+
+    function deleteNote(btn) {
+      let note = btn.closest(".note");
+      note.classList.add("erase");
+      setTimeout(() => note.remove(), 1000);
+    }
+  </script>
+</body>
+</html>
